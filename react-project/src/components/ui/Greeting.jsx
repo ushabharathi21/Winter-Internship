@@ -1,8 +1,9 @@
-import {StudentContext} from "@/StudentContext"
-import {useContext} from "react"
+
+import { StudentContext } from "@/StudentContext"
+import { useContext } from "react"
 
 const Greeting = () => {
-  let studentName = useContext(StudentContext)
+  const studentName = useContext(StudentContext)
 
   return (
     <div>

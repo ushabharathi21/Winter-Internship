@@ -4,7 +4,6 @@ import { useParams, Link } from 'react-router-dom'
 import axios from 'axios'
 
 const ProductDetails = () => {
-
     const { id } = useParams()
 
     const [product, setProduct] = useState({})
@@ -14,13 +13,13 @@ const ProductDetails = () => {
     const getProduct = async () => {
         try {
             setLoading(true)
+            setError('')
 
             const response = await axios.get(
                 `https://fakestoreapi.com/products/${id}`
             )
 
             setProduct(response.data)
-
         } catch (error) {
             setError('Failed to load product details')
         } finally {
@@ -50,31 +49,24 @@ const ProductDetails = () => {
 
     return (
         <div className="min-h-screen bg-gray-100 p-6">
-
             <h1 className="text-4xl font-bold text-center mb-8 text-blue-700">
                 Product Details
             </h1>
 
             <div className="max-w-4xl mx-auto bg-white shadow-lg rounded-xl p-8">
-
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
 
                     {/* Product Image */}
-
                     <div className="flex justify-center items-center bg-gray-50 rounded-lg p-5">
-
                         <img
                             src={product.image}
                             alt={product.title}
                             className="h-72 w-full object-contain"
                         />
-
                     </div>
 
                     {/* Product Information */}
-
                     <div className="flex flex-col gap-4">
-
                         <span className="text-sm text-blue-600 uppercase font-semibold">
                             {product.category}
                         </span>
@@ -92,7 +84,6 @@ const ProductDetails = () => {
                         </h3>
 
                         <div className="flex items-center gap-2">
-
                             <span className="text-yellow-500 text-xl">
                                 ★
                             </span>
@@ -104,7 +95,6 @@ const ProductDetails = () => {
                             <span className="text-gray-500">
                                 ({product.rating?.count} reviews)
                             </span>
-
                         </div>
 
                         <Link
@@ -113,13 +103,9 @@ const ProductDetails = () => {
                         >
                             Back to Products
                         </Link>
-
                     </div>
-
                 </div>
-
             </div>
-
         </div>
     )
 }
