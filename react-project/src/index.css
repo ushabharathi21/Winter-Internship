@@ -116,6 +116,7 @@
     --sidebar-border: oklch(1 0 0 / 10%);
     --sidebar-ring: oklch(0.556 0 0);
 }
+
 /*:root {
   --text: #6b6375;
   --text-h: #08060d;
@@ -226,10 +227,8 @@ code {
   line-height: 135%;
   padding: 4px 8px;
   background: var(--code-bg);
-}
-*/
-/*---break---
-*/
+}*/
+/*---break---*/
 @layer base {
   * {
     @apply border-border outline-ring/50;
